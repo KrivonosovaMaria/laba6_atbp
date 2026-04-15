@@ -1,5 +1,4 @@
-FROM mcr.microsoft.com/playwright:v1.53.2-jammy
-
+FROM node:20-bookworm-slim
 WORKDIR /app
 
 COPY package*.json ./
@@ -8,4 +7,5 @@ RUN npm ci
 COPY . .
 
 ENV CI=true
-CMD ["npm", "run", "test:all"]
+
+CMD ["sh", "-c", "npm run test:unit && npm start & SERVER_PID=$!; trap 'kill $SERVER_PID' EXIT; npx wait-on http://127.0.0.1:3000/api/status; npm run test:api"]

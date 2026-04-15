@@ -1,12 +1,12 @@
 node_modules
 npm-debug.log
-.dockerignore
 .git
 .github
+.cursor
+.vscode
 coverage
 allure-results
 allure-report
 playwright-report
 test-results
 agent-transcripts
-Dockerfile.test
