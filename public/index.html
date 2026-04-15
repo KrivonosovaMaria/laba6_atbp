@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор заработной платы</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Калькулятор заработной платы</h1>
+      <p class="subtitle">Введите ID сотрудника, чтобы получить часы и рассчитать зарплату.</p>
+
+      <form id="salary-form" class="salary-form">
+        <label for="employee-id">ID сотрудника</label>
+        <input
+          id="employee-id"
+          name="employeeId"
+          type="text"
+          inputmode="numeric"
+          placeholder="Например, 2"
+          required
+        >
+        <button type="submit" id="calculate-btn">Рассчитать зарплату</button>
+      </form>
+
+      <section id="result" class="panel success hidden" aria-live="polite">
+        <h2>Результат</h2>
+        <p id="result-text"></p>
+      </section>
+
+      <section id="error" class="panel error hidden" aria-live="polite">
+        <h2>Ошибка</h2>
+        <p id="error-text"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
